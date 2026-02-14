@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan Joni & Verny</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --romantic-pink: #f8bbd0;
+            --romantic-blue: #bbdefb;
+            --dark-pink: #e91e63;
+            --dark-blue: #1976d2;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            background-color: #fffafb;
+        }
+
+        h1, h2, .mempelai-name {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Flower Animation Styles */
+        .flower-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .flower {
+            position: absolute;
+            background-color: #ffc0cb;
+            border-radius: 150% 0 150% 0;
+            opacity: 0.8;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) translateX(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) translateX(100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Parallax Sections */
+        .parallax-section {
+            min-height: 100vh;
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            position: relative;
+            padding: 80px 0;
+        }
+
+        .section-1 { background-image: linear-gradient(rgba(248, 187, 208, 0.6), rgba(187, 222, 251, 0.6)), url('https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80'); }
+        .section-2 { background-image: linear-gradient(rgba(187, 222, 251, 0.7), rgba(248, 187, 208, 0.7)), url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80'); }
+        .section-3 { background-image: linear-gradient(rgba(248, 187, 208, 0.7), rgba(187, 222, 251, 0.7)), url('https://images.unsplash.com/photo-1469334031218-e382a71b716b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80'); }
+
+        /* Floating Navbar */
+        .floating-nav {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 25px;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: flex;
+            gap: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        .floating-nav a {
+            color: var(--dark-pink);
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: 0.3s;
+        }
+
+        .floating-nav a:hover {
+            color: var(--dark-blue);
+            transform: scale(1.2);
+        }
+
+        /* Hero Carousel */
+        .carousel-item {
+            height: 100vh;
+        }
+        .carousel-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: white;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+            z-index: 2;
+            width: 90%;
+        }
+
+        /* Countdown */
+        #countdown {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .countdown-item {
+            background: rgba(255,255,255,0.2);
+            padding: 10px;
+            border-radius: 10px;
+            min-width: 60px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        /* QR Button */
+        .btn-qr {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1001;
+            background: var(--dark-pink);
+            color: white;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        /* Chat / Wishes List */
+        .chat-container {
+            max-height: 400px;
+            overflow-y: auto;
+            background: rgba(255,255,255,0.5);
+            border-radius: 15px;
+            padding: 15px;
+            scrollbar-width: thin;
+        }
+        .chat-bubble {
+            background: white;
+            border-radius: 15px;
+            padding: 12px 18px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border-left: 5px solid var(--dark-blue);
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .copy-btn {
+            background: var(--dark-blue);
+            color: white;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+        .copy-btn:hover {
+            background: var(--dark-pink);
+        }
+
+        .card-custom {
+            background: rgba(255,255,255,0.85);
+            border: none;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            backdrop-filter: blur(5px);
+        }
+
+        /* Pink Button Variant */
+        .btn-pink {
+            background-color: var(--dark-pink);
+            color: white;
+            border: none;
+            transition: 0.3s;
+        }
+        .btn-pink:hover {
+            background-color: #c2185b;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(233, 30, 99, 0.4);
+        }
+
+        /* Custom Toast Live Chat Positioned at Bottom Right */
+        .toast-live {
+            border-radius: 15px !important;
+            border: none !important;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15) !important;
+            background: white !important;
+            overflow: hidden;
+            width: 280px;
+        }
+        .toast-live .toast-header {
+            background: linear-gradient(to right, var(--dark-blue), var(--romantic-blue)) !important;
+            color: white !important;
+            border: none;
+            padding: 10px 15px;
+        }
+        .toast-live .toast-body {
+            font-size: 0.9rem;
+            color: #333;
+            padding: 12px 15px;
+            line-height: 1.4;
+        }
+        
+        /* Ensure toast is above floating nav but not blocking it */
+        .toast-container {
+            bottom: 100px !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Falling Flowers Container -->
+    <div class="flower-container" id="flower-container"></div>
+
+    <!-- Floating QR Button -->
+    <button class="btn-qr" data-bs-toggle="modal" data-bs-target="#qrModal">
+        <i class="fas fa-qrcode"></i>
+    </button>
+
+    <!-- Floating Navigation -->
+    <nav class="floating-nav">
+        <a href="#home" title="Beranda"><i class="fas fa-home"></i></a>
+        <a href="#acara" title="Acara"><i class="fas fa-calendar-alt"></i></a>
+        <a href="#gift" title="Kado Digital"><i class="fas fa-gift"></i></a>
+        <a href="#wishes" title="Ucapan"><i class="fas fa-comment-dots"></i></a>
+    </nav>
+
+    <!-- Section 1: Home / Hero -->
+    <section id="home" class="parallax-section section-1 p-0">
+        <div id="heroCarousel" class="carousel slide carousel-fade w-100 h-100" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active" style="background: url('https://images.unsplash.com/photo-1583939003579-730e3918a45a?q=80&w=1974&auto=format&fit=crop') center/cover;"></div>
+                <div class="carousel-item" style="background: url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=2070&auto=format&fit=crop') center/cover;"></div>
+            </div>
+            <div class="carousel-overlay">
+                <p class="text-uppercase tracking-widest mb-2" style="letter-spacing: 5px;">Walimatul 'Ursy</p>
+                <h2 class="display-3 mb-0">Joni & Verny</h2>
+                <div id="countdown" class="justify-content-center">
+                    <div class="countdown-item"><span id="days" class="h4 fw-bold d-block">00</span><small>Hari</small></div>
+                    <div class="countdown-item"><span id="hours" class="h4 fw-bold d-block">00</span><small>Jam</small></div>
+                    <div class="countdown-item"><span id="minutes" class="h4 fw-bold d-block">00</span><small>Menit</small></div>
+                    <div class="countdown-item"><span id="seconds" class="h4 fw-bold d-block">00</span><small>Detik</small></div>
+                </div>
+                <div class="mt-4">
+                    <p class="mb-0 fw-bold">Minggu, 19 April 2026</p>
+                    <p>Pukul 09.00 WIB</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Acara & Lokasi -->
+    <section id="acara" class="parallax-section section-2">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-8 text-center">
+                    <div class="card card-custom p-4 p-md-5">
+                        <h2 class="mb-4">Informasi Acara</h2>
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <h4 class="text-primary"><i class="fas fa-ring mb-2 d-block"></i> Akad Nikah</h4>
+                                <p><i class="fas fa-clock"></i> 09.00 WIB - Selesai</p>
+                                <p><i class="fas fa-map-marker-alt"></i> Jalan Maju Mundur 12<br>Surabaya</p>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <h4 class="text-danger"><i class="fas fa-glass-cheers mb-2 d-block"></i> Resepsi</h4>
+                                <p><i class="fas fa-clock"></i> 11.00 WIB - Selesai</p>
+                                <p><i class="fas fa-map-marker-alt"></i> Jalan Maju Mundur 12<br>Surabaya</p>
+                            </div>
+                        </div>
+                        <hr>
+                        <p class="small text-muted mb-4">Klik tombol di bawah untuk melihat rute lokasi melalui Google Maps</p>
+                        <!-- Tombol Berubah Menjadi Pink -->
+                        <a href="https://www.google.com/maps/search/?api=1&query=-7.2823682,112.6994013" target="_blank" class="btn btn-pink rounded-pill px-5 py-2">
+                            <i class="fas fa-map-marked-alt"></i> Buka Navigasi Map
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Wedding Gift -->
+    <section id="gift" class="parallax-section section-1">
+        <div class="container text-center">
+            <div class="card card-custom p-4 d-inline-block mx-auto" style="max-width: 450px;">
+                <h2 class="mb-3">Kado Digital</h2>
+                <p>Doa restu Anda sudah merupakan kado terindah bagi kami. Namun jika ingin memberikan tanda kasih, silakan melalui:</p>
+                <div class="p-4 border rounded mb-3 bg-white shadow-sm">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/5c/Bank_Central_Asia.svg" alt="BCA" style="height: 35px;" class="mb-3">
+                    <h4 id="rekening" class="fw-bold text-dark">12374892</h4>
+                    <p class="mb-3 text-muted">a.n Joni Hamarlambang</p>
+                    <button class="copy-btn" onclick="copyToClipboard('12374892')"><i class="fas fa-copy"></i> Salin Nomor Rekening</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Wishes -->
+    <section id="wishes" class="parallax-section section-3">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="card card-custom p-4">
+                        <h2 class="text-center mb-4">Ucapan & Doa</h2>
+                        <form id="wishForm" class="mb-4">
+                            <div class="mb-3">
+                                <input type="text" id="senderName" class="form-control rounded-pill px-4" placeholder="Nama Anda" required>
+                            </div>
+                            <div class="mb-3">
+                                <textarea id="senderWish" class="form-control rounded-4 px-4 py-3" rows="3" placeholder="Tulis ucapan dan doa terbaik Anda..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-danger w-100 rounded-pill py-2 fw-bold">Kirim Ucapan <i class="fas fa-paper-plane ms-2"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center py-5 bg-white border-top">
+        <h2 class="mempelai-name h1 text-primary mb-3">Joni & Verny</h2>
+        <p class="mb-0 text-muted">Terima kasih atas kehadiran dan doa restunya.</p>
+        <small class="text-secondary">&copy; 2026 Wedding Celebration</small>
+    </footer>
+
+    <!-- QR Modal -->
+    <div class="modal fade" id="qrModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 rounded-5 overflow-hidden">
+                <div class="modal-body text-center p-5">
+                    <h3 class="fw-bold mb-3">QR Code Check-in</h3>
+                    <p class="text-muted">Tunjukkan kode ini kepada petugas penerima tamu di lokasi acara.</p>
+                    <div class="my-4 p-3 bg-light d-inline-block rounded-4">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=WEDDING-JONI-VERNY-2026" alt="QR Code" class="img-fluid">
+                    </div>
+                    <div>
+                        <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">Tutup</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container (Bottom Right) -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1060;">
+        <div id="liveChatToast" class="toast toast-live hide" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header">
+                <i class="fas fa-comment-dots me-2"></i>
+                <strong class="me-auto" id="toastSender">Nama Pengirim</strong>
+                <small class="text-white-50">Baru saja</small>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body" id="toastMessage">
+                Isi ucapan simulasi...
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // --- Falling Flowers Animation ---
+        function createFlower() {
+            const flower = document.createElement('div');
+            flower.classList.add('flower');
+            
+            // Randomize size, position, and duration
+            const size = Math.random() * 15 + 10 + 'px';
+            flower.style.width = size;
+            flower.style.height = size;
+            flower.style.left = Math.random() * 100 + 'vw';
+            
+            // Randomize pink shades
+            const colors = ['#f8bbd0', '#ffc0cb', '#ffb6c1', '#ffd1dc'];
+            flower.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            
+            const duration = Math.random() * 5 + 5 + 's';
+            flower.style.animationDuration = duration;
+            
+            document.getElementById('flower-container').appendChild(flower);
+            
+            // Remove flower after animation
+            setTimeout(() => {
+                flower.remove();
+            }, parseFloat(duration) * 1000);
+        }
+
+        // Generate flowers periodically
+        setInterval(createFlower, 300);
+
+        // --- Countdown Timer ---
+        const weddingDate = new Date("April 19, 2026 09:00:00").getTime();
+        const countdownInterval = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+            const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((distance % (1000 * 60)) / 1000);
+            $("#days").text(d < 10 ? "0" + d : d);
+            $("#hours").text(h < 10 ? "0" + h : h);
+            $("#minutes").text(m < 10 ? "0" + m : m);
+            $("#seconds").text(s < 10 ? "0" + s : s);
+            if (distance < 0) {
+                clearInterval(countdownInterval);
+                $("#countdown").html("<h4 class='text-primary fw-bold'>Acara Sedang Berlangsung</h4>");
+            }
+        }, 1000);
+
+        // --- Copy to Clipboard ---
+        function copyToClipboard(text) {
+            const temp = $("<input>");
+            $("body").append(temp);
+            temp.val(text).select();
+            document.execCommand("copy");
+            temp.remove();
+            showLiveToast("Sistem", "Nomor rekening berhasil disalin!");
+        }
+
+        // --- Live Toast Logic ---
+        function showLiveToast(sender, message) {
+            $("#toastSender").text(sender);
+            $("#toastMessage").text(message);
+            const toastEl = document.getElementById('liveChatToast');
+            const toast = new bootstrap.Toast(toastEl, { delay: 5000 });
+            toast.show();
+        }
+
+        // --- Auto Toast Simulation ---
+        const dummyWishes = [
+            { name: "Siska Putri", wish: "Semoga samawa dan cepat dikasih momongan ya kawan!" },
+            { name: "Andi Wijaya", wish: "Selamat Joni & Verny! Lancar sampai hari H ya." },
+            { name: "Rina Amelia", wish: "Barakallah, semoga menjadi keluarga yang bahagia selamanya." },
+            { name: "Dedi Kurniawan", wish: "Maaf belum bisa hadir, tapi doa terbaik buat kalian berdua!" },
+            { name: "Ibu Rahayu", wish: "Selamat ya nak Joni, semoga rukun selalu dengan Verny." }
+        ];
+
+        let dummyIndex = 0;
+        setInterval(() => {
+            const data = dummyWishes[dummyIndex];
+            showLiveToast(data.name, data.wish);
+            
+            const listContent = `
+                <div class="chat-bubble">
+                    <strong>${data.name}</strong>
+                    <p class="mb-0 mt-1 small">${data.wish}</p>
+                </div>
+            `;
+            $("#chatList").prepend(listContent);
+            dummyIndex = (dummyIndex + 1) % dummyWishes.length;
+        }, 12000);
+
+        // --- Form Wish Submission ---
+        $("#wishForm").on("submit", function(e) {
+            e.preventDefault();
+            const name = $("#senderName").val();
+            const wish = $("#senderWish").val();
+            if(name && wish) {
+                const newBubble = `<div class="chat-bubble"><strong>${name}</strong><p class="mb-0 mt-1 small">${wish}</p></div>`;
+                $("#chatList").prepend(newBubble);
+                showLiveToast(name, wish);
+                $("#senderName").val("");
+                $("#senderWish").val("");
+                $("#chatList").animate({ scrollTop: 0 }, "fast");
+            }
+        });
+
+        // --- Smooth Scroll ---
+        $('.floating-nav a').on('click', function(e) {
+            if (this.hash !== "") {
+                e.preventDefault();
+                $('html, body').animate({ scrollTop: $(this.hash).offset().top }, 800);
+            }
+        });
+    </script>
+</body>
+</html>
